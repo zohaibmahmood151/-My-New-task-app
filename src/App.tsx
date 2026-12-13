@@ -37,10 +37,13 @@ type Task = {
 
 type TaskInput = Omit<Task, 'id' | 'createdAt'>
 type StatusFilter = 'all' | 'todo' | 'in-progress' | 'done'
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ?? ''
+).replace(/\/+$/, '')
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`/api${path}`, {
-    ...init,
+const response = await fetch(`${API_BASE_URL}/api${path}`, {
+  ...init,
     headers: {
       ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
       ...init?.headers,
